@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+  <h2>Contact</h2>
+
+  <input id="cname" placeholder="Name">
+  <input id="cemail" placeholder="Email">
+  <textarea id="cmsg" placeholder="Message"></textarea>
+
+  <button onclick="send()">Send</button>
+  <p id="out"></p>
+</div>
+
+<script>
+function send() {
+  if (!cname.value || !cemail.value || !cmsg.value) {
+    out.innerText = "Fill all";
+    return;
+  }
+
+  out.innerText = "Message sent successfully";
+}
+</script>
+
+    
+</body>
+</html>

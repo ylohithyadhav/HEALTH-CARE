@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+  <h2>Login</h2>
+
+  <input id="lemail" placeholder="Email">
+  <input id="lpass" type="password" placeholder="Password">
+
+  <button onclick="login()">Login</button>
+  <p id="lmsg"></p>
+</div>
+
+<script>
+function login() {
+  let data = JSON.parse(localStorage.getItem("account"));
+
+  if (!data) {
+    lmsg.innerText = "No user found";
+    return;
+  }
+
+  if (lemail.value === data.email && lpass.value === data.pass) {
+    localStorage.setItem("user", data.name);
+    location.href = "index.html";
+  } else {
+    lmsg.innerText = "Invalid login";
+  }
+}
+</script>
+
+</body>
+</html>

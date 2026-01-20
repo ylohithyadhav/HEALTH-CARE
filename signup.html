@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+  <h2>Signup</h2>
+
+  <input id="name" placeholder="Full Name">
+  <input id="email" placeholder="Email">
+  <input id="pass" type="password" placeholder="Password">
+  <input id="cpass" type="password" placeholder="Confirm Password">
+  <input id="phone" placeholder="Phone">
+
+  <button onclick="signup()">Register</button>
+  <p id="msg"></p>
+</div>
+
+<script>
+function signup() {
+  let user = {
+    name: name.value,
+    email: email.value,
+    pass: pass.value,
+    phone: phone.value
+  };
+
+  if (!name.value || !email.value || !pass.value || !phone.value) {
+    msg.innerText = "Fill all fields";
+    return;
+  }
+
+  if (pass.value !== cpass.value) {
+    msg.innerText = "Password not match";
+    return;
+  }
+
+  localStorage.setItem("account", JSON.stringify(user));
+  msg.innerText = "Signup success";
+}
+</script>
+
+</body>
+</html>

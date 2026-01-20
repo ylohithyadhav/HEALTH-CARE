@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+  <h2>Book Appointment</h2>
+
+  <input id="pname" placeholder="Patient Name">
+  <select id="doc">
+    <option>Dr Ravi</option>
+    <option>Dr Meena</option>
+    <option>Dr John</option>
+    <option>Dr Anjali</option>  
+    <option>Dr Madhu</option>
+    <option>Dr Lohith</option>
+    <option>Dr Yugendra</option>
+  </select>
+  <input type="datetime-local" id="time">
+  <textarea id="note" placeholder="Reason"></textarea>
+
+  <button onclick="book()">Book</button>
+
+  <ul id="apps"></ul>
+</div>
+
+<script>
+let arr = JSON.parse(localStorage.getItem("apps")) || [];
+
+function book() {
+  let a = {
+    name: pname.value,
+    doc: doc.value,
+    time: time.value
+  };
+
+  arr.push(a);
+  localStorage.setItem("apps", JSON.stringify(arr));
+  show();
+}
+
+function show() {
+  apps.innerHTML = "";
+  arr.forEach((x,i)=>{
+    apps.innerHTML += `<li>${x.name} - ${x.doc} 
+    <button onclick="del(${i})">X</button></li>`;
+  });
+}
+
+function del(i){
+  arr.splice(i,1);
+  localStorage.setItem("apps",JSON.stringify(arr));
+  show();
+}
+
+show();
+</script>
+
+</body>
+</html>
